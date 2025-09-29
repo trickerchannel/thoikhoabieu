@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thời Khóa Biểu</title>
-    <link rel="icon" type="image/x-icon" href="/mxhdn1.png">
+    <title>Thời Khóa Biểu (Với Popup)</title>
     <style>
+        /* CSS không thay đổi nhiều, chỉ thêm phần cho popup */
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             background-color: #f4f7f6;
@@ -30,118 +30,41 @@
             font-size: 14px;
         }
 
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .color-box {
-            width: 20px;
-            height: 20px;
-            border-radius: 4px;
-            border: 1px solid #ccc;
-        }
-
+        .legend-item { display: flex; align-items: center; gap: 8px; }
+        .color-box { width: 20px; height: 20px; border-radius: 4px; border: 1px solid #ccc; }
         .offline-box { background-color: #fff8e1; }
         .online-box { background-color: #e0f2f1; }
 
         .schedule-item {
-            padding: 12px;
-            border-radius: 6px;
-            font-size: 13px;
-            color: #333;
-            box-sizing: border-box;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            padding: 12px; border-radius: 6px; font-size: 13px; color: #333;
+            box-sizing: border-box; display: flex; flex-direction: column;
+            gap: 4px; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .schedule-item:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        }
+        .schedule-item:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .item-online { background-color: #e0f2f1; border-left: 4px solid #009688; }
+        .item-offline { background-color: #fff8e1; border-left: 4px solid #ffc107; }
+        .course-name { font-weight: bold; font-size: 14px; }
+        .course-details { font-size: 12px; line-height: 1.4; }
 
-        .item-online {
-            background-color: #e0f2f1;
-            border-left: 4px solid #009688;
-        }
-
-        .item-offline {
-            background-color: #fff8e1;
-            border-left: 4px solid #ffc107;
-        }
-
-        .course-name {
-            font-weight: bold;
-            font-size: 14px;
-        }
-
-        .course-details {
-            font-size: 12px;
-            line-height: 1.4;
-        }
-
-        .schedule-desktop-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            overflow-x: auto;
-        }
-
+        .schedule-desktop-container { max-width: 1200px; margin: 0 auto; overflow-x: auto; }
         table {
-            width: 100%;
-            border-collapse: collapse;
-            table-layout: fixed;
-            background-color: #fff;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            border-radius: 8px;
-            overflow: hidden;
+            width: 100%; border-collapse: collapse; table-layout: fixed; background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-radius: 8px; overflow: hidden;
         }
-
-        th, td {
-            border: 1px solid #e1e1e1;
-            padding: 12px;
-            text-align: center;
-            vertical-align: top;
-            height: 120px;
-        }
-
-        thead th {
-            background-color: #f8f9fa;
-            font-weight: bold;
-            color: #495057;
-        }
-
-        .time-col {
-            width: 100px;
-            font-weight: bold;
-            background-color: #f8f9fa;
-        }
+        th, td { border: 1px solid #e1e1e1; padding: 12px; text-align: center; vertical-align: top; height: 120px; }
+        thead th { background-color: #f8f9fa; font-weight: bold; color: #495057; }
+        .time-col { width: 100px; font-weight: bold; background-color: #f8f9fa; }
         
-        .schedule-mobile-container {
-            display: none;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-        
+        .schedule-mobile-container { display: none; max-width: 600px; margin: 0 auto; }
         .day-group {
-            background-color: #fff;
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            background-color: #fff; border-radius: 8px; padding: 15px;
+            margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.08);
         }
-
         .day-group h2 {
-            margin: 0 0 15px 0;
-            padding-bottom: 10px;
-            border-bottom: 1px solid #eee;
-            color: #007bff;
-            font-size: 1.2em;
+            margin: 0 0 15px 0; padding-bottom: 10px; border-bottom: 1px solid #eee;
+            color: #007bff; font-size: 1.2em;
         }
-        
         .day-group .schedule-item { margin-bottom: 10px; }
         .day-group .schedule-item:last-child { margin-bottom: 0; }
 
@@ -149,11 +72,86 @@
             .schedule-desktop-container { display: none; }
             .schedule-mobile-container { display: block; }
         }
+
+        /* =========================================== */
+        /* == PHẦN CSS MỚI CHO POPUP (MODAL) == */
+        /* =========================================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .modal-close {
+            font-size: 2em;
+            font-weight: bold;
+            color: #aaa;
+            cursor: pointer;
+            line-height: 1;
+            border: none;
+            background: none;
+        }
+
+        .modal-body .info-row {
+            display: flex;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .modal-body .info-label {
+            width: 120px;
+            font-weight: bold;
+            color: #555;
+        }
     </style>
 </head>
 <body>
 
-    <h1>Thời Khóa Biểu <br> <span id="date-range"></span></h1>
+    <h1>Thời Khóa Biểu <span id="date-range"></span></h1>
     
     <div class="legend-container">
         <div class="legend-item">
@@ -171,53 +169,48 @@
             <thead>
                 <tr>
                     <th class="time-col">Ca</th>
-                    <th>Thứ 2</th>
-                    <th>Thứ 3</th>
-                    <th>Thứ 4</th>
-                    <th>Thứ 5</th>
-                    <th>Thứ 6</th>
-                    <th>Thứ 7</th>
-                    <th>Chủ Nhật</th>
+                    <th>Thứ 2</th><th>Thứ 3</th><th>Thứ 4</th><th>Thứ 5</th>
+                    <th>Thứ 6</th><th>Thứ 7</th><th>Chủ Nhật</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
                     <td>7sa - 9sa</td>
-                    <td><div class="schedule-item item-offline"><div class="course-name">ES 229 K | Vovinam Cơ Bản</div><div class="course-details">Sân thể thao 10, Hòa Khánh Nam - Tòa nhà A | 07:00-09:00</div></div></td>
-                    <td><div class="schedule-item item-offline"><div class="course-name">ENG 166 GA | Reading - Level 2</div><div class="course-details">P. 303, Hòa Khánh Nam - Tòa Nhà G | 07:00-09:00</div></div></td>
+                    <td><div class="schedule-item item-offline" data-code="ES 229 K" data-name="Vovinam Cơ Bản" data-location="Sân thể thao 10, Hòa Khánh Nam - Tòa nhà A" data-time="07:00-09:00"><div class="course-name">ES 229 K | Vovinam Cơ Bản</div><div class="course-details">Sân thể thao 10... | 07:00-09:00</div></div></td>
+                    <td><div class="schedule-item item-offline" data-code="ENG 166 GA" data-name="Reading - Level 2" data-location="P. 303, Hòa Khánh Nam - Tòa Nhà G" data-time="07:00-09:00"><div class="course-name">ENG 166 GA | Reading - Level 2</div><div class="course-details">P. 303, Hòa Khánh Nam... | 07:00-09:00</div></div></td>
                     <td></td><td></td><td></td><td></td>
-                    <td><div class="schedule-item item-offline"><div class="course-name">ENG 168 AI | Listening - Level 2</div><div class="course-details">P. 303, Hòa Khánh Nam - Tòa Nhà G | 07:00-09:00</div></div></td>
+                    <td><div class="schedule-item item-offline" data-code="ENG 168 AI" data-name="Listening - Level 2" data-location="P. 303, Hòa Khánh Nam - Tòa Nhà G" data-time="07:00-09:00"><div class="course-name">ENG 168 AI | Listening - Level 2</div><div class="course-details">P. 303, Hòa Khánh Nam... | 07:00-09:00</div></div></td>
                 </tr>
                 <tr>
                     <td>9sa - 11sa</td>
-                    <td><div class="schedule-item item-online"><div class="course-name">OB 251 I | Tổng Quan Hành Vi Tổ Chức</div><div class="course-details">P. Online 46 | 09:15-11:15</div></div></td>
+                    <td><div class="schedule-item item-online" data-code="OB 251 I" data-name="Tổng Quan Hành Vi Tổ Chức" data-location="P. Online 46" data-time="09:15-11:15"><div class="course-name">OB 251 I | Tổng Quan Hành Vi Tổ Chức</div><div class="course-details">P. Online 46 | 09:15-11:15</div></div></td>
                     <td></td>
-                    <td><div class="schedule-item item-offline"><div class="course-name">OB 251 I | Tổng Quan Hành Vi Tổ Chức</div><div class="course-details">P. 416, Hòa Khánh Nam - Tòa Nhà G | 09:15-11:15</div></div></td>
+                    <td><div class="schedule-item item-offline" data-code="OB 251 I" data-name="Tổng Quan Hành Vi Tổ Chức" data-location="P. 416, Hòa Khánh Nam - Tòa Nhà G" data-time="09:15-11:15"><div class="course-name">OB 251 I | Tổng Quan Hành Vi Tổ Chức</div><div class="course-details">P. 416, Hòa Khánh Nam... | 09:15-11:15</div></div></td>
                     <td></td>
-                    <td><div class="schedule-item item-offline"><div class="course-name">MKT 425 I | Digital Marketing</div><div class="course-details">P. 501, Hòa Khánh Nam - Tòa Nhà E | 09:15-11:15</div></div></td>
+                    <td><div class="schedule-item item-offline" data-code="MKT 425 I" data-name="Digital Marketing" data-location="P. 501, Hòa Khánh Nam - Tòa Nhà E" data-time="09:15-11:15"><div class="course-name">MKT 425 I | Digital Marketing</div><div class="course-details">P. 501, Hòa Khánh Nam... | 09:15-11:15</div></div></td>
                     <td></td><td></td>
                 </tr>
-                <tr>
+                 <tr>
                     <td>1ch - 3ch</td>
-                    <td><div class="schedule-item item-online"><div class="course-name">MKT 251 K | Tiếp Thị Căn Bản</div><div class="course-details">P. Online 19 | 13:00-15:00</div></div></td>
+                    <td><div class="schedule-item item-online" data-code="MKT 251 K" data-name="Tiếp Thị Căn Bản" data-location="P. Online 19" data-time="13:00-15:00"><div class="course-name">MKT 251 K | Tiếp Thị Căn Bản</div><div class="course-details">P. Online 19 | 13:00-15:00</div></div></td>
                     <td></td>
-                    <td><div class="schedule-item item-offline"><div class="course-name">MKT 251 K | Tiếp Thị Căn Bản</div><div class="course-details">P. 301, Hòa Khánh Nam - Tòa Nhà E | 13:00-15:00</div></div></td>
+                    <td><div class="schedule-item item-offline" data-code="MKT 251 K" data-name="Tiếp Thị Căn Bản" data-location="P. 301, Hòa Khánh Nam - Tòa Nhà E" data-time="13:00-15:00"><div class="course-name">MKT 251 K | Tiếp Thị Căn Bản</div><div class="course-details">P. 301, Hòa Khánh Nam... | 13:00-15:00</div></div></td>
                     <td></td><td></td><td></td><td></td>
                 </tr>
                 <tr>
                     <td>3ch - 5ch</td>
-                    <td><div class="schedule-item item-online"><div class="course-name">STA 271 E | Nguyên Lý Thống Kê Kinh Tế</div><div class="course-details">P. Online 1 | 15:15-17:15</div></div></td>
-                    <td><div class="schedule-item item-online"><div class="course-name">IS 433 G | Phân Tích Thông Tin</div><div class="course-details">P. Online 5 | 15:15-17:15</div></div></td>
-                    <td><div class="schedule-item item-online"><div class="course-name">STA 271 E | Nguyên Lý Thống Kê Kinh Tế</div><div class="course-details">P. Online 44 | 15:15-17:15</div></div></td>
+                    <td><div class="schedule-item item-online" data-code="STA 271 E" data-name="Nguyên Lý Thống Kê Kinh Tế" data-location="P. Online 1" data-time="15:15-17:15"><div class="course-name">STA 271 E | Nguyên Lý Thống Kê Kinh Tế</div><div class="course-details">P. Online 1 | 15:15-17:15</div></div></td>
+                    <td><div class="schedule-item item-online" data-code="IS 433 G" data-name="Phân Tích Thông Tin" data-location="P. Online 5" data-time="15:15-17:15"><div class="course-name">IS 433 G | Phân Tích Thông Tin</div><div class="course-details">P. Online 5 | 15:15-17:15</div></div></td>
+                    <td><div class="schedule-item item-online" data-code="STA 271 E" data-name="Nguyên Lý Thống Kê Kinh Tế" data-location="P. Online 44" data-time="15:15-17:15"><div class="course-name">STA 271 E | Nguyên Lý Thống Kê Kinh Tế</div><div class="course-details">P. Online 44 | 15:15-17:15</div></div></td>
                     <td></td><td></td>
-                    <td><div class="schedule-item item-online"><div class="course-name">IS 433 G | Phân Tích Thông Tin</div><div class="course-details">P. 307-209 Phan Thanh | 15:15-17:15</div></div></td>
+                    <td><div class="schedule-item item-online" data-code="IS 433 G" data-name="Phân Tích Thông Tin" data-location="P. 307-209 Phan Thanh" data-time="15:15-17:15"><div class="course-name">IS 433 G | Phân Tích Thông Tin</div><div class="course-details">P. 307-209 Phan Thanh | 15:15-17:15</div></div></td>
                     <td></td>
                 </tr>
                 <tr>
                     <td>5ch - 9ch</td>
-                    <td><div class="schedule-item item-offline"><div class="course-name">IS 425 E | Search Engine Optimization (SEO)</div><div class="course-details">P. 510, K7/25 Quang Trung | 17:45-21:00</div></div></td>
+                    <td><div class="schedule-item item-offline" data-code="IS 425 E" data-name="Search Engine Optimization (SEO)" data-location="P. 510, K7/25 Quang Trung" data-time="17:45-21:00"><div class="course-name">IS 425 E | Search Engine Optimization</div><div class="course-details">P. 510, K7/25 Quang Trung | 17:45-21:00</div></div></td>
                     <td></td><td></td><td></td><td></td><td></td>
-                    <td><div class="schedule-item item-online"><div class="course-name">IS 433 G | Phân Tích Thông Tin</div><div class="course-details">P. 307-209 Phan Thanh | 18:45-21:00</div></div></td>
+                    <td><div class="schedule-item item-online" data-code="IS 433 G" data-name="Phân Tích Thông Tin" data-location="P. 307-209 Phan Thanh" data-time="18:45-21:00"><div class="course-name">IS 433 G | Phân Tích Thông Tin</div><div class="course-details">P. 307-209 Phan Thanh | 18:45-21:00</div></div></td>
                 </tr>
             </tbody>
         </table>
@@ -225,45 +218,54 @@
 
     <div class="schedule-mobile-container" id="schedule-mobile"></div>
 
+    <div class="modal-overlay" id="course-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Thông Tin Môn Học</h2>
+                <button class="modal-close" id="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="info-row">
+                    <span class="info-label">Mã môn:</span>
+                    <span id="modal-code"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Tên môn học:</span>
+                    <span id="modal-name"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Địa điểm:</span>
+                    <span id="modal-location"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Giờ học:</span>
+                    <span id="modal-time"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-
-        // ========================================================== //
-        // == HÀM MỚI: TỰ ĐỘNG CẬP NHẬT NGÀY THÁNG CHO TUẦN HIỆN TẠI == //
-        // ========================================================== //
+        
         function updateWeeklyDates() {
             const today = new Date();
-            const dayOfWeek = today.getDay(); // Chủ nhật = 0, Thứ 2 = 1, ...
-
-            // Tính toán ngày Thứ 2 của tuần hiện tại
-            // Nếu hôm nay là CN (0), lùi lại 6 ngày. Nếu là T2 (1), lùi 0 ngày. Nếu là T3 (2), lùi 1 ngày...
+            const dayOfWeek = today.getDay();
             const diff = today.getDate() - dayOfWeek + (dayOfWeek === 0 ? -6 : 1);
             const monday = new Date(today.setDate(diff));
-
             const dates = [];
             for (let i = 0; i < 7; i++) {
                 const day = new Date(monday);
                 day.setDate(monday.getDate() + i);
                 dates.push(day);
             }
-
-            // Hàm định dạng ngày thành "DD/MM"
-            const formatDate = (date) => {
-                const d = date.getDate().toString().padStart(2, '0');
-                const m = (date.getMonth() + 1).toString().padStart(2, '0');
-                return `${d}/${m}`;
-            };
-            
-            // Cập nhật tiêu đề chính
-            const dateRangeEl = document.getElementById('date-range');
-            dateRangeEl.textContent = `(${formatDate(dates[0])} - ${formatDate(dates[6])})`;
-
-            // Cập nhật tiêu đề trong bảng desktop
+            const formatDate = (date) => `${date.getDate().toString().padStart(2, '0')}/${(date.getMonth() + 1).toString().padStart(2, '0')}`;
+            document.getElementById('date-range').textContent = `(${formatDate(dates[0])} - ${formatDate(dates[6])})`;
             const desktopHeaders = document.querySelectorAll('#schedule-desktop thead th');
             desktopHeaders.forEach((th, index) => {
-                // Bỏ qua cột đầu tiên ("Ca")
                 if (index > 0) {
-                    const dayName = th.textContent; // Giữ lại "Thứ 2", "Thứ 3"...
+                    const dayName = th.textContent.split(' ')[0]; // Chỉ lấy "Thứ 2", "Thứ 3"...
                     th.textContent = `${dayName} (${formatDate(dates[index - 1])})`;
                 }
             });
@@ -273,16 +275,12 @@
             const desktopSchedule = document.getElementById('schedule-desktop');
             const mobileContainer = document.getElementById('schedule-mobile');
             mobileContainer.innerHTML = '';
-
             const table = desktopSchedule.querySelector('table');
-            // Lấy tiêu đề đã được cập nhật ngày tháng
             const headers = Array.from(table.querySelectorAll('thead th')).slice(1);
             const rows = Array.from(table.querySelectorAll('tbody tr'));
-
             headers.forEach((header, dayIndex) => {
-                const dayNameWithDate = header.textContent; // Bây giờ đã có cả ngày tháng
+                const dayNameWithDate = header.textContent;
                 const classesForDay = [];
-
                 rows.forEach(row => {
                     const cell = row.querySelector(`td:nth-child(${dayIndex + 2})`);
                     const scheduleItem = cell.querySelector('.schedule-item');
@@ -290,49 +288,65 @@
                         classesForDay.push(scheduleItem.cloneNode(true));
                     }
                 });
-
                 if (classesForDay.length > 0) {
                     const dayGroup = document.createElement('div');
                     dayGroup.className = 'day-group';
-
                     const dayTitle = document.createElement('h2');
                     dayTitle.textContent = dayNameWithDate;
                     dayGroup.appendChild(dayTitle);
-
-                    classesForDay.forEach(classItem => {
-                        dayGroup.appendChild(classItem);
-                    });
-
+                    classesForDay.forEach(classItem => dayGroup.appendChild(classItem));
                     mobileContainer.appendChild(dayGroup);
                 }
             });
+        }
 
-            // Gán lại sự kiện click cho các môn học trên giao diện mobile
-            mobileContainer.querySelectorAll('.schedule-item').forEach(item => {
+        // =========================================== //
+        // == PHẦN JS MỚI ĐỂ XỬ LÝ POPUP (MODAL) == //
+        // =========================================== //
+        const modal = document.getElementById('course-modal');
+        const modalCloseBtn = document.getElementById('modal-close-btn');
+
+        function openModal(data) {
+            document.getElementById('modal-code').textContent = data.code;
+            document.getElementById('modal-name').textContent = data.name;
+            document.getElementById('modal-location').textContent = data.location;
+            document.getElementById('modal-time').textContent = data.time;
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        // Gán sự kiện click cho tất cả các môn học (trên cả desktop và mobile)
+        function addClickListenersToScheduleItems() {
+             document.querySelectorAll('.schedule-item').forEach(item => {
                 item.addEventListener('click', () => {
-                    alert(item.textContent.trim().replace(/\s\s+/g, '\n'));
+                    const courseData = {
+                        code: item.dataset.code,
+                        name: item.dataset.name,
+                        location: item.dataset.location,
+                        time: item.dataset.time
+                    };
+                    openModal(courseData);
                 });
             });
         }
-
-        // --- GỌI CÁC HÀM ĐỂ KHỞI TẠO TRANG ---
-        
-        // 1. Cập nhật ngày tháng trước tiên
-        updateWeeklyDates();
-        
-        // 2. Sau đó, tạo giao diện mobile từ dữ liệu đã cập nhật
-        generateMobileView();
-
-        // 3. Gán sự kiện click cho giao diện desktop
-        document.querySelectorAll('#schedule-desktop .schedule-item').forEach(item => {
-            item.addEventListener('click', () => {
-                alert(item.textContent.trim().replace(/\s\s+/g, '\n'));
-            });
+       
+        // Đóng popup khi nhấn nút X hoặc click ra ngoài
+        modalCloseBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
         });
-
+        
+        // --- GỌI CÁC HÀM ĐỂ KHỞI TẠO TRANG ---
+        updateWeeklyDates();
+        generateMobileView();
+        addClickListenersToScheduleItems();
     });
 </script>
 
 </body>
 </html>
-
