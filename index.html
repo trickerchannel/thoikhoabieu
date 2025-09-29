@@ -3,10 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thời Khóa Biểu</title>
+    <title>Thời Khóa Biểu (Tự Động Cập Nhật)</title>
     <link rel="icon" type="image/x-icon" href="/mxhdn1.png">
     <style>
-        /* CSS CHUNG */
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             background-color: #f4f7f6;
@@ -47,7 +46,6 @@
         .offline-box { background-color: #fff8e1; }
         .online-box { background-color: #e0f2f1; }
 
-        /* PHONG CÁCH CHO MÔN HỌC (DÙNG CHUNG) */
         .schedule-item {
             padding: 12px;
             border-radius: 6px;
@@ -86,7 +84,6 @@
             line-height: 1.4;
         }
 
-        /* == GIAO DIỆN DESKTOP (DẠNG BẢNG) == */
         .schedule-desktop-container {
             max-width: 1200px;
             margin: 0 auto;
@@ -108,7 +105,7 @@
             padding: 12px;
             text-align: center;
             vertical-align: top;
-            height: 120px; /* Tăng chiều cao để vừa vặn hơn */
+            height: 120px;
         }
 
         thead th {
@@ -123,9 +120,8 @@
             background-color: #f8f9fa;
         }
         
-        /* == GIAO DIỆN MOBILE (DẠNG LỊCH HÀNG NGÀY) - SẼ ĐƯỢC JS TẠO RA */
         .schedule-mobile-container {
-            display: none; /* Mặc định ẩn đi */
+            display: none;
             max-width: 600px;
             margin: 0 auto;
         }
@@ -146,32 +142,18 @@
             font-size: 1.2em;
         }
         
-        .day-group .schedule-item {
-            margin-bottom: 10px; /* Khoảng cách giữa các môn học */
-        }
-        .day-group .schedule-item:last-child {
-            margin-bottom: 0;
-        }
+        .day-group .schedule-item { margin-bottom: 10px; }
+        .day-group .schedule-item:last-child { margin-bottom: 0; }
 
-
-        /* =========================================== */
-        /* == MEDIA QUERY ĐỂ CHUYỂN ĐỔI GIAO DIỆN == */
-        /* =========================================== */
         @media screen and (max-width: 768px) {
-            /* Ẩn giao diện desktop */
-            .schedule-desktop-container {
-                display: none;
-            }
-            /* Hiện giao diện mobile */
-            .schedule-mobile-container {
-                display: block;
-            }
+            .schedule-desktop-container { display: none; }
+            .schedule-mobile-container { display: block; }
         }
     </style>
 </head>
 <body>
 
-    <h1>Thời Khóa Biểu</h1>
+    <h1>Thời Khóa Biểu <span id="date-range"></span></h1>
     
     <div class="legend-container">
         <div class="legend-item">
@@ -189,13 +171,13 @@
             <thead>
                 <tr>
                     <th class="time-col">Ca</th>
-                    <th>Thứ 2 (22/09)</th>
-                    <th>Thứ 3 (23/09)</th>
-                    <th>Thứ 4 (24/09)</th>
-                    <th>Thứ 5 (25/09)</th>
-                    <th>Thứ 6 (26/09)</th>
-                    <th>Thứ 7 (27/09)</th>
-                    <th>Chủ Nhật (28/09)</th>
+                    <th>Thứ 2</th>
+                    <th>Thứ 3</th>
+                    <th>Thứ 4</th>
+                    <th>Thứ 5</th>
+                    <th>Thứ 6</th>
+                    <th>Thứ 7</th>
+                    <th>Chủ Nhật</th>
                 </tr>
             </thead>
             <tbody>
@@ -245,39 +227,76 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        const desktopSchedule = document.getElementById('schedule-desktop');
-        const mobileContainer = document.getElementById('schedule-mobile');
 
-        // Hàm để tạo giao diện mobile từ dữ liệu bảng
+        // ========================================================== //
+        // == HÀM MỚI: TỰ ĐỘNG CẬP NHẬT NGÀY THÁNG CHO TUẦN HIỆN TẠI == //
+        // ========================================================== //
+        function updateWeeklyDates() {
+            const today = new Date();
+            const dayOfWeek = today.getDay(); // Chủ nhật = 0, Thứ 2 = 1, ...
+
+            // Tính toán ngày Thứ 2 của tuần hiện tại
+            // Nếu hôm nay là CN (0), lùi lại 6 ngày. Nếu là T2 (1), lùi 0 ngày. Nếu là T3 (2), lùi 1 ngày...
+            const diff = today.getDate() - dayOfWeek + (dayOfWeek === 0 ? -6 : 1);
+            const monday = new Date(today.setDate(diff));
+
+            const dates = [];
+            for (let i = 0; i < 7; i++) {
+                const day = new Date(monday);
+                day.setDate(monday.getDate() + i);
+                dates.push(day);
+            }
+
+            // Hàm định dạng ngày thành "DD/MM"
+            const formatDate = (date) => {
+                const d = date.getDate().toString().padStart(2, '0');
+                const m = (date.getMonth() + 1).toString().padStart(2, '0');
+                return `${d}/${m}`;
+            };
+            
+            // Cập nhật tiêu đề chính
+            const dateRangeEl = document.getElementById('date-range');
+            dateRangeEl.textContent = `(${formatDate(dates[0])} - ${formatDate(dates[6])})`;
+
+            // Cập nhật tiêu đề trong bảng desktop
+            const desktopHeaders = document.querySelectorAll('#schedule-desktop thead th');
+            desktopHeaders.forEach((th, index) => {
+                // Bỏ qua cột đầu tiên ("Ca")
+                if (index > 0) {
+                    const dayName = th.textContent; // Giữ lại "Thứ 2", "Thứ 3"...
+                    th.textContent = `${dayName} (${formatDate(dates[index - 1])})`;
+                }
+            });
+        }
+
         function generateMobileView() {
-            // Xóa nội dung cũ để tránh lặp lại
+            const desktopSchedule = document.getElementById('schedule-desktop');
+            const mobileContainer = document.getElementById('schedule-mobile');
             mobileContainer.innerHTML = '';
 
             const table = desktopSchedule.querySelector('table');
-            const headers = Array.from(table.querySelectorAll('thead th')).slice(1); // Bỏ cột "Ca"
+            // Lấy tiêu đề đã được cập nhật ngày tháng
+            const headers = Array.from(table.querySelectorAll('thead th')).slice(1);
             const rows = Array.from(table.querySelectorAll('tbody tr'));
 
-            // Duyệt qua từng cột (ngày)
             headers.forEach((header, dayIndex) => {
-                const dayName = header.textContent;
+                const dayNameWithDate = header.textContent; // Bây giờ đã có cả ngày tháng
                 const classesForDay = [];
 
-                // Duyệt qua từng hàng (mốc thời gian) để tìm môn học trong ngày này
                 rows.forEach(row => {
-                    const cell = row.querySelector(`td:nth-child(${dayIndex + 2})`); // +2 vì nth-child bắt đầu từ 1 và ta bỏ qua cột "Ca"
+                    const cell = row.querySelector(`td:nth-child(${dayIndex + 2})`);
                     const scheduleItem = cell.querySelector('.schedule-item');
                     if (scheduleItem) {
                         classesForDay.push(scheduleItem.cloneNode(true));
                     }
                 });
 
-                // Nếu ngày đó có môn học thì mới tạo thẻ cho ngày đó
                 if (classesForDay.length > 0) {
                     const dayGroup = document.createElement('div');
                     dayGroup.className = 'day-group';
 
                     const dayTitle = document.createElement('h2');
-                    dayTitle.textContent = dayName;
+                    dayTitle.textContent = dayNameWithDate;
                     dayGroup.appendChild(dayTitle);
 
                     classesForDay.forEach(classItem => {
@@ -296,18 +315,23 @@
             });
         }
 
-        // Chạy hàm lần đầu khi tải trang
+        // --- GỌI CÁC HÀM ĐỂ KHỞI TẠO TRANG ---
+        
+        // 1. Cập nhật ngày tháng trước tiên
+        updateWeeklyDates();
+        
+        // 2. Sau đó, tạo giao diện mobile từ dữ liệu đã cập nhật
         generateMobileView();
 
-        // Gán sự kiện click cho giao diện desktop (vẫn cần thiết)
-        desktopSchedule.querySelectorAll('.schedule-item').forEach(item => {
+        // 3. Gán sự kiện click cho giao diện desktop
+        document.querySelectorAll('#schedule-desktop .schedule-item').forEach(item => {
             item.addEventListener('click', () => {
                 alert(item.textContent.trim().replace(/\s\s+/g, '\n'));
             });
         });
+
     });
 </script>
 
 </body>
 </html>
-
