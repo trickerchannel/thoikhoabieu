@@ -3,26 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thời Khóa Biểu</title>
+    <title>Thời Khóa Biểu (Mobile Optimized)</title>
     <link rel="icon" type="image/x-icon" href="/mxhdn1.png">
     <style>
         /* CSS */
         body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f4f7f6;
             margin: 0;
-            padding: 20px;
+            padding: 15px;
+            line-height: 1.5;
         }
 
         h1 {
             text-align: center;
             color: #333;
+            font-size: 1.8em;
         }
 
         .schedule-container {
             max-width: 1200px;
             margin: 0 auto;
-            overflow-x: auto;
+            overflow-x: auto; /* Cho phép cuộn ngang trên màn hình rất nhỏ nếu cần */
         }
 
         table {
@@ -30,70 +32,144 @@
             border-collapse: collapse;
             table-layout: fixed;
             background-color: #fff;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden; /* Giúp bo góc cho bảng */
         }
 
         th, td {
-            border: 1px solid #ddd;
-            padding: 10px;
+            border: 1px solid #e1e1e1;
+            padding: 12px;
             text-align: center;
             vertical-align: top;
-            height: 60px; /* Base height for a 1-hour slot */
+            height: 60px;
         }
 
-        th {
-            background-color: #f8f8f8;
+        thead th {
+            background-color: #f8f9fa;
             font-weight: bold;
+            color: #495057;
         }
 
         .time-col {
-            width: 80px;
+            width: 100px;
             font-weight: bold;
+            background-color: #f8f9fa;
         }
 
         .schedule-item {
-            padding: 8px;
+            padding: 10px;
             border-radius: 5px;
-            font-size: 12px;
-            position: relative;
+            font-size: 13px;
             color: #333;
             height: 100%;
             box-sizing: border-box;
             display: flex;
             flex-direction: column;
             justify-content: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .schedule-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
 
         .item-online {
-            background-color: #d4edda; /* Green for Online */
-            border: 1px solid #c3e6cb;
+            background-color: #e0f2f1; /* Màu xanh nhạt hơn */
+            border-left: 4px solid #009688;
         }
 
         .item-offline {
-            background-color: #fff3cd; /* Yellow for Offline */
-            border: 1px solid #ffeeba;
+            background-color: #fff8e1; /* Màu vàng nhạt hơn */
+            border-left: 4px solid #ffc107;
         }
 
         .course-name {
             font-weight: bold;
-            margin-bottom: 5px;
+            font-size: 14px;
         }
 
         .course-details {
-            font-size: 11px;
+            font-size: 12px;
             line-height: 1.4;
         }
+
+        /* =========================================== */
+        /* == PHẦN CSS TỐI ƯU HÓA CHO DI ĐỘNG == */
+        /* =========================================== */
+        @media screen and (max-width: 768px) {
+            h1 {
+                font-size: 1.5em;
+            }
+
+            /* Ẩn tiêu đề gốc của bảng */
+            table thead {
+                display: none;
+            }
+
+            /* Thay đổi cách hiển thị của bảng */
+            table, tbody, tr, td {
+                display: block;
+                width: 100%;
+            }
+
+            /* Xóa cột thời gian đầu tiên */
+            tr td:first-child {
+                display: none;
+            }
+            
+            tr {
+                margin-bottom: 20px;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            }
+
+            td {
+                text-align: left;
+                padding: 15px;
+                border: none;
+                position: relative;
+                padding-left: 50%; /* Tạo không gian cho label */
+            }
+            
+            /* Chỉ hiển thị các ô có lịch học */
+            td:not(:has(.schedule-item)){
+                 display: none;
+            }
+            
+            /* Thêm lại tiêu đề ngày bằng pseudo-element */
+            td:before {
+                content: attr(data-label); /* Lấy nội dung từ thuộc tính data-label */
+                position: absolute;
+                left: 10px;
+                width: 45%;
+                padding-right: 10px;
+                white-space: nowrap;
+                font-weight: bold;
+                color: #333;
+            }
+            
+            .schedule-item {
+                height: auto;
+                padding: 12px;
+            }
+        }
+
     </style>
 </head>
 <body>
 
-    <h1>Thời Khóa Biểu</h1>
+    <h1>Thời Khóa Biểu (22/09/2025 - 28/09/2025)</h1>
 
     <div class="schedule-container">
         <table>
             <thead>
                 <tr>
-                    <th class="time-col">Ngày/Giờ</th>
+                    <th class="time-col">Ca</th>
                     <th>Thứ 2 (22/09)</th>
                     <th>Thứ 3 (23/09)</th>
                     <th>Thứ 4 (24/09)</th>
@@ -106,23 +182,23 @@
             <tbody>
                 <tr>
                     <td>7<sup>sa</sup> - 9<sup>sa</sup></td>
-                    <td>
+                    <td data-label="Thứ 2 | 7h-9h">
                         <div class="schedule-item item-offline">
                             <div class="course-name">ES 229 K | Vovinam Cơ Bản</div>
                             <div class="course-details">Sân thể thao 10, Hòa Khánh Nam - Tòa nhà A | 07:00-09:00</div>
                         </div>
                     </td>
-                    <td>
+                    <td data-label="Thứ 3 | 7h-9h">
                         <div class="schedule-item item-offline">
                             <div class="course-name">ENG 166 GA | Reading - Level 2</div>
                             <div class="course-details">P. 303, Hòa Khánh Nam - Tòa Nhà G | 07:00-09:00</div>
                         </div>
                     </td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td>
+                    <td data-label="Thứ 4 | 7h-9h"></td>
+                    <td data-label="Thứ 5 | 7h-9h"></td>
+                    <td data-label="Thứ 6 | 7h-9h"></td>
+                    <td data-label="Thứ 7 | 7h-9h"></td>
+                    <td data-label="Chủ Nhật | 7h-9h">
                         <div class="schedule-item item-offline">
                             <div class="course-name">ENG 168 AI | Listening - Level 2</div>
                             <div class="course-details">P. 303, Hòa Khánh Nam - Tòa Nhà G | 07:00-09:00</div>
@@ -131,96 +207,93 @@
                 </tr>
                 <tr>
                     <td>9<sup>sa</sup> - 11<sup>sa</sup></td>
-                    <td>
+                    <td data-label="Thứ 2 | 9h15-11h15">
                         <div class="schedule-item item-online">
                             <div class="course-name">OB 251 I | Tổng Quan Hành Vi Tổ Chức</div>
                             <div class="course-details">P. Online 46 | 09:15-11:15</div>
                         </div>
                     </td>
-                    <td></td>
-                    <td>
+                    <td data-label="Thứ 3 | 9h15-11h15"></td>
+                    <td data-label="Thứ 4 | 9h15-11h15">
                         <div class="schedule-item item-offline">
                             <div class="course-name">OB 251 I | Tổng Quan Hành Vi Tổ Chức</div>
                             <div class="course-details">P. 416, Hòa Khánh Nam - Tòa Nhà G | 09:15-11:15</div>
                         </div>
                     </td>
-                    <td></td>
-                    <td>
+                    <td data-label="Thứ 5 | 9h15-11h15"></td>
+                    <td data-label="Thứ 6 | 9h15-11h15">
                          <div class="schedule-item item-offline">
                             <div class="course-name">MKT 425 I | Digital Marketing</div>
                             <div class="course-details">P. 501, Hòa Khánh Nam - Tòa Nhà E | 09:15-11:15</div>
                         </div>
                     </td>
-                    <td></td>
-                    <td></td>
+                    <td data-label="Thứ 7 | 9h15-11h15"></td>
+                    <td data-label="Chủ Nhật | 9h15-11h15"></td>
                 </tr>
-                <tr>
-                    <td>12<sup>ch</sup></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-                </tr>
-                <tr>
+                 <tr>
                     <td>1<sup>ch</sup> - 3<sup>ch</sup></td>
-                     <td>
+                     <td data-label="Thứ 2 | 13h-15h">
                         <div class="schedule-item item-online">
                             <div class="course-name">MKT 251 K | Tiếp Thị Căn Bản</div>
                             <div class="course-details">P. Online 19 | 13:00-15:00</div>
                         </div>
                     </td>
-                    <td></td>
-                    <td>
+                    <td data-label="Thứ 3 | 13h-15h"></td>
+                    <td data-label="Thứ 4 | 13h-15h">
                         <div class="schedule-item item-offline">
                             <div class="course-name">MKT 251 K | Tiếp Thị Căn Bản</div>
                             <div class="course-details">P. 301, Hòa Khánh Nam - Tòa Nhà E | 13:00-15:00</div>
                         </div>
                     </td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
+                    <td data-label="Thứ 5 | 13h-15h"></td>
+                    <td data-label="Thứ 6 | 13h-15h"></td>
+                    <td data-label="Thứ 7 | 13h-15h"></td>
+                    <td data-label="Chủ Nhật | 13h-15h"></td>
                 </tr>
                 <tr>
                     <td>3<sup>ch</sup> - 5<sup>ch</sup></td>
-                    <td>
+                    <td data-label="Thứ 2 | 15h15-17h15">
                         <div class="schedule-item item-online">
-                            <div class="course-name">STA 271 E | Nguyên Lý Thống Kê Kinh Tế (với SPSS)</div>
+                            <div class="course-name">STA 271 E | Nguyên Lý Thống Kê Kinh Tế</div>
                             <div class="course-details">P. Online 1 | 15:15-17:15</div>
                         </div>
                     </td>
-                    <td>
+                    <td data-label="Thứ 3 | 15h15-17h15">
                         <div class="schedule-item item-online">
                             <div class="course-name">IS 433 G | Phân Tích Thông Tin</div>
                             <div class="course-details">P. Online 5 | 15:15-17:15</div>
                         </div>
                     </td>
-                    <td>
+                    <td data-label="Thứ 4 | 15h15-17h15">
                         <div class="schedule-item item-online">
-                            <div class="course-name">STA 271 E | Nguyên Lý Thống Kê Kinh Tế (với SPSS)</div>
+                            <div class="course-name">STA 271 E | Nguyên Lý Thống Kê Kinh Tế</div>
                             <div class="course-details">P. Online 44 | 15:15-17:15</div>
                         </div>
                     </td>
-                    <td></td>
-                    <td></td>
-                    <td>
+                    <td data-label="Thứ 5 | 15h15-17h15"></td>
+                    <td data-label="Thứ 6 | 15h15-17h15"></td>
+                    <td data-label="Thứ 7 | 15h15-17h15">
                          <div class="schedule-item item-online">
                             <div class="course-name">IS 433 G | Phân Tích Thông Tin</div>
                             <div class="course-details">P. 307-209 Phan Thanh | 15:15-17:15</div>
                         </div>
                     </td>
-                    <td></td>
+                    <td data-label="Chủ Nhật | 15h15-17h15"></td>
                 </tr>
                  <tr>
                     <td>5<sup>ch</sup> - 9<sup>ch</sup></td>
-                    <td>
+                    <td data-label="Thứ 2 | 17h45-21h">
                         <div class="schedule-item item-offline">
                             <div class="course-name">IS 425 E | Search Engine Optimization (SEO)</div>
                             <div class="course-details">P. 510, K7/25 Quang Trung | 17:45-21:00</div>
                         </div>
                     </td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td>
+                    <td data-label="Thứ 3 | Tối"></td>
+                    <td data-label="Thứ 4 | Tối"></td>
+                    <td data-label="Thứ 5 | Tối"></td>
+                    <td data-label="Thứ 6 | Tối"></td>
+                    <td data-label="Thứ 7 | Tối"></td>
+                    <td data-label="Chủ Nhật | 18h45-21h">
                         <div class="schedule-item item-online">
                             <div class="course-name">IS 433 G | Phân Tích Thông Tin</div>
                             <div class="course-details">P. 307-209 Phan Thanh | 18:45-21:00</div>
@@ -232,13 +305,13 @@
     </div>
 
 <script>
-    // JavaScript (tùy chọn)
-    // Bạn có thể thêm các chức năng tương tác ở đây, ví dụ: hiển thị chi tiết khi nhấp vào một môn học.
+    // JavaScript (không thay đổi)
     document.addEventListener('DOMContentLoaded', function() {
         const items = document.querySelectorAll('.schedule-item');
         items.forEach(item => {
             item.addEventListener('click', () => {
-                alert(item.innerText);
+                // Sử dụng textContent để lấy nội dung văn bản sạch hơn
+                alert(item.textContent.trim().replace(/\s\s+/g, '\n'));
             });
         });
     });
@@ -246,5 +319,3 @@
 
 </body>
 </html>
-
-
