@@ -53,7 +53,7 @@
             box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-radius: 8px; overflow: hidden;
         }
         th, td { border: 1px solid #e1e1e1; padding: 12px; text-align: center; vertical-align: top; height: 120px; }
-        thead th { background-color: #f8f9fa; font-weight: bold; color: #495057; }
+        thead th { background-color: #f8f9fa; font-weight: bold; color: #495057; line-height: 1.4; }
         .time-col { width: 100px; font-weight: bold; background-color: #f8f9fa; }
         
         .schedule-mobile-container { display: none; max-width: 600px; margin: 0 auto; }
@@ -63,7 +63,7 @@
         }
         .day-group h2 {
             margin: 0 0 15px 0; padding-bottom: 10px; border-bottom: 1px solid #eee;
-            color: #007bff; font-size: 1.2em;
+            color: #007bff; font-size: 1.2em; text-align: center; line-height: 1.4;
         }
         .day-group .schedule-item { margin-bottom: 10px; }
         .day-group .schedule-item:last-child { margin-bottom: 0; }
@@ -169,8 +169,13 @@
             <thead>
                 <tr>
                     <th class="time-col">Ca</th>
-                    <th>Ngày </th><th>Ngày </th><th>Ngày </th><th>Ngày </th>
-                    <th>Ngày </th><th>Ngày </th><th>Ngày </th>
+                    <th>Thứ Hai</th>
+                    <th>Thứ Ba</th>
+                    <th>Thứ Tư</th>
+                    <th>Thứ Năm</th>
+                    <th>Thứ Sáu</th>
+                    <th>Thứ Bảy</th>
+                    <th>Chủ Nhật</th>
                 </tr>
             </thead>
             <tbody>
@@ -178,7 +183,7 @@
                     <td>07h - 09h</td>
                     <td></td>
                     <td><div class="schedule-item item-offline" data-code="ES 229 K" data-name="Vovinam Cơ Bản" data-location="Sân thể thao 10, Hòa Khánh Nam - Tòa nhà A" data-time="07:00-09:00"><div class="course-name">ES 229 K | Vovinam Cơ Bản</div><div class="course-details">Sân thể thao 10... | 07:00-09:00</div></div></td>
-                    <td><div class="schedule-item item-online" data-code="ENG 166 GA" data-name="Reading - Level 2" data-location="P. Online 63, Online" data-time="07:00-09:00"><div class="course-name">ENG 166 GA | Reading - Level 2</div><div class="course-details">P. Online 63, Online | 07:00-09:00</div></div></td>
+                    <td><div class="schedule-item item-online" data-code="ENG 166 GA" data-name="Reading - Level 2" data-location="P. Online 63" data-time="07:00-09:00"><div class="course-name">ENG 166 GA | Reading - Level 2</div><div class="course-details">P. Online 63 | 07:00-09:00</div></div></td>
                     <td></td><td></td><td></td>
                     <td><div class="schedule-item item-offline" data-code="ENG 168 AI" data-name="Listening - Level 2" data-location="P. 314, Hòa Khánh Nam - Tòa Nhà G" data-time="07:00-09:00"><div class="course-name">ENG 168 AI | Listening - Level 2</div><div class="course-details">P. 314, Hòa Khánh Nam... | 07:00-09:00</div></div></td>
                 </tr>
@@ -201,19 +206,19 @@
                 </tr>
                 <tr>
                     <td>15h - 17h</td>
-                    <td><div class="schedule-item item-online" data-code="STA 271 E" data-name="Nguyên Lý Thống Kê Kinh Tế" data-location="P. Online 1" data-time="15:15-17:15"><div class="course-name">STA 271 E | Nguyên Lý Thống Kê Kinh Tế</div><div class="course-details">P. Online 1 | 15:15-17:15</div></div></td>
+                    <td><div class="schedule-item item-online" data-code="STA 271 E" data-name="Nguyên Lý Thống Kê Kinh Tế (với SPSS)" data-location="P. Online 22" data-time="15:15-17:15"><div class="course-name">STA 271 E | Nguyên Lý Thống Kê Kinh Tế</div><div class="course-details">P. Online 22 | 15:15-17:15</div></div></td>
                     <td></td>
                     <td><div class="schedule-item item-online" data-code="IS 433 G" data-name="Phân Tích Thông Tin" data-location="P. Online 5" data-time="15:15-17:15"><div class="course-name">IS 433 G | Phân Tích Thông Tin</div><div class="course-details">P. Online 5 | 15:15-17:15</div></div></td>
-                    <td><div class="schedule-item item-online" data-code="STA 271 E" data-name="Nguyên Lý Thống Kê Kinh Tế" data-location="P. Online 44" data-time="15:15-17:15"><div class="course-name">STA 271 E | Nguyên Lý Thống Kê Kinh Tế</div><div class="course-details">P. Online 44 | 15:15-17:15</div></div></td>
+                    <td><div class="schedule-item item-online" data-code="STA 271 E" data-name="Nguyên Lý Thống Kê Kinh Tế (với SPSS)" data-location="P. Online 44" data-time="15:15-17:15"><div class="course-name">STA 271 E | Nguyên Lý Thống Kê Kinh Tế</div><div class="course-details">P. Online 44 | 15:15-17:15</div></div></td>
                     <td></td>
-                    <td><div class="schedule-item item-offline" data-code="IS 433 G" data-name="Phân Tích Thông Tin" data-location="P. 407-209 Phan Thanh" data-time="15:15-17:15"><div class="course-name">IS 433 G | Phân Tích Thông Tin</div><div class="course-details">P. 407-209 Phan Thanh | 15:15-17:15</div></div></td>
+                    <td><div class="schedule-item item-offline" data-code="IS 433 G" data-name="Phân Tích Thông Tin" data-location="P. 407, 209 Phan Thanh" data-time="15:15-17:15"><div class="course-name">IS 433 G | Phân Tích Thông Tin</div><div class="course-details">P. 407-209 Phan Thanh | 15:15-17:15</div></div></td>
                     <td></td>
                 </tr>
                 <tr>
                     <td>17h - 21h</td>
                     <td><div class="schedule-item item-offline" data-code="IS 425 E" data-name="Search Engine Optimization (SEO)" data-location="P. 414, 209 Phan Thanh" data-time="17:45-21:00"><div class="course-name">IS 425 E | Search Engine Optimization</div><div class="course-details">P. 414, 209 Phan Thanh | 17:45-21:00</div></div></td>
                     <td></td><td></td><td></td><td></td><td></td>
-                    <td><div class="schedule-item item-offline" data-code="ENG 168 AI" data-name="Listening - Level 2" data-location="P. 802, 254 Nguyễn Văn Linh" data-time="18:45-21:00"><div class="course-name">ENG 168 AI | Listening - Level 2</div><div class="course-details">P. 802, 254 Nguyễn Văn Linh | 18:45-21:00</div></div></td>
+                    <td><div class="schedule-item item-offline" data-code="ENG 168 AI" data-name="Listening - Level 2" data-location="P. 802, 254 Nguyễn Văn Linh" data-time="18:45-21:00"><div class="course-name">ENG 168 AI | Listening - Level 2</div><div class="course-details">P. 802, 254 Nguyễn... | 18:45-21:00</div></div></td>
                 </tr>
             </tbody>
         </table>
@@ -255,7 +260,7 @@
         function updateWeeklyDates() {
             const today = new Date();
             const dayOfWeek = today.getDay();
-            const diff = today.getDate() - dayOfWeek + (dayOfWeek === 0 ? -6 : 1);
+            const diff = today.getDate() - dayOfWeek + (dayOfWeek === 0 ? -6 : 1); // Set Monday as the first day
             const monday = new Date(today.setDate(diff));
             const dates = [];
             for (let i = 0; i < 7; i++) {
@@ -263,16 +268,20 @@
                 day.setDate(monday.getDate() + i);
                 dates.push(day);
             }
+            
+            const dayNames = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ Nhật'];
             const formatDate = (date) => `${date.getDate().toString().padStart(2, '0')}/${(date.getMonth() + 1).toString().padStart(2, '0')}`;
+            
             document.getElementById('date-range').textContent = `(${formatDate(dates[0])} - ${formatDate(dates[6])})`;
-            const desktopHeaders = document.querySelectorAll('#schedule-desktop thead th');
+            
+            const desktopHeaders = document.querySelectorAll('#schedule-desktop thead th:not(.time-col)');
             desktopHeaders.forEach((th, index) => {
-                if (index > 0) {
-                    const dayName = th.textContent.split(' ')[0]; // Chỉ lấy "Ngày 2", "Ngày 3"...
-                    th.textContent = `${dayName} (${formatDate(dates[index - 1])})`;
+                if (dates[index]) {
+                    th.innerHTML = `${dayNames[index]}<br>Ngày (${formatDate(dates[index])})`;
                 }
             });
         }
+
 
         function generateMobileView() {
             const desktopSchedule = document.getElementById('schedule-desktop');
@@ -282,7 +291,7 @@
             const headers = Array.from(table.querySelectorAll('thead th')).slice(1);
             const rows = Array.from(table.querySelectorAll('tbody tr'));
             headers.forEach((header, dayIndex) => {
-                const dayNameWithDate = header.textContent;
+                const dayNameWithDate = header.innerHTML; // Use innerHTML to keep the <br>
                 const classesForDay = [];
                 rows.forEach(row => {
                     const cell = row.querySelector(`td:nth-child(${dayIndex + 2})`);
@@ -295,7 +304,7 @@
                     const dayGroup = document.createElement('div');
                     dayGroup.className = 'day-group';
                     const dayTitle = document.createElement('h2');
-                    dayTitle.textContent = dayNameWithDate;
+                    dayTitle.innerHTML = dayNameWithDate; // Use innerHTML here too
                     dayGroup.appendChild(dayTitle);
                     classesForDay.forEach(classItem => dayGroup.appendChild(classItem));
                     mobileContainer.appendChild(dayGroup);
