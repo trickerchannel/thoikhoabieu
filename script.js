@@ -55,7 +55,7 @@
                 }
             });
         }
-
+        // JS xử lý popup//
         const modal = document.getElementById('course-modal');
         const modalCloseBtn = document.getElementById('modal-close-btn');
 
@@ -100,3 +100,4 @@
         addClickListenersToScheduleItems();
 
     });
+
