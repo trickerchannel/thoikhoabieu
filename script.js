@@ -56,9 +56,6 @@
             });
         }
 
-        // =========================================== //
-        // == PHẦN JS ĐỂ XỬ LÝ POPUP (MODAL) == //
-        // =========================================== //
         const modal = document.getElementById('course-modal');
         const modalCloseBtn = document.getElementById('modal-close-btn');
 
@@ -101,4 +98,5 @@
         updateWeeklyDates();
         generateMobileView();
         addClickListenersToScheduleItems();
+
     });
