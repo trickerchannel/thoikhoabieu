@@ -4,7 +4,7 @@
         function updateWeeklyDates() {
             const today = new Date();
             const dayOfWeek = today.getDay();
-            const diff = today.getDate() - dayOfWeek + (dayOfWeek === 0 ? -6 : 1); // Set Monday as the first day
+            const diff = today.getDate() - dayOfWeek + (dayOfWeek === 0 ? -6 : 1); 
             const monday = new Date(today.setDate(diff));
             const dates = [];
             for (let i = 0; i < 7; i++) {
@@ -35,7 +35,7 @@
             const headers = Array.from(table.querySelectorAll('thead th')).slice(1);
             const rows = Array.from(table.querySelectorAll('tbody tr'));
             headers.forEach((header, dayIndex) => {
-                const dayNameWithDate = header.innerHTML; // Use innerHTML to keep the <br>
+                const dayNameWithDate = header.innerHTML;
                 const classesForDay = [];
                 rows.forEach(row => {
                     const cell = row.querySelector(`td:nth-child(${dayIndex + 2})`);
@@ -48,7 +48,7 @@
                     const dayGroup = document.createElement('div');
                     dayGroup.className = 'day-group';
                     const dayTitle = document.createElement('h2');
-                    dayTitle.innerHTML = dayNameWithDate; // Use innerHTML here too
+                    dayTitle.innerHTML = dayNameWithDate; 
                     dayGroup.appendChild(dayTitle);
                     classesForDay.forEach(classItem => dayGroup.appendChild(classItem));
                     mobileContainer.appendChild(dayGroup);
@@ -71,7 +71,7 @@
             modal.classList.remove('active');
         }
 
-        // Gán sự kiện click cho tất cả các môn học (trên cả desktop và mobile)
+        // Gán sự kiện click cho tất cả các môn học
         function addClickListenersToScheduleItems() {
              document.querySelectorAll('.schedule-item').forEach(item => {
                 item.addEventListener('click', () => {
@@ -94,10 +94,11 @@
             }
         });
         
-        // --- GỌI CÁC HÀM ĐỂ KHỞI TẠO TRANG ---
+        // GỌI CÁC HÀM ĐỂ KHỞI TẠO TRANG
         updateWeeklyDates();
         generateMobileView();
         addClickListenersToScheduleItems();
 
     });
+
 
