@@ -1,97 +1,85 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="light">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Thời Khóa Biểu</title>
-    <link rel="icon" type="image/x-icon" href="/mxhdn1.png">
+    <link rel="icon" type="image/png" href="/mxhdn1.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-    <h1>Thời Khóa Biểu <br> <span id="date-range"></span></h1>
-    
-    <div class="legend-container">
-        <div class="legend-item">
-            <span class="color-box offline-box"></span>
-            <span>Học trực tiếp</span>
+    <header class="top-header">
+        <h1>Thời Khóa Biểu <br>
+        </h1>
+        <div class="date-display" id="date-range"></div>
+        <div class="theme-switch-wrapper">
+            <i class="fas fa-sun"></i>
+            <label class="theme-switch" for="checkbox">
+                <input type="checkbox" id="checkbox" />
+                <div class="slider round"></div>
+            </label>
+            <i class="fas fa-moon"></i>
         </div>
-        <div class="legend-item">
-            <span class="color-box online-box"></span>
-            <span>Học online</span>
+    </header>
+
+    <main class="container">
+        <div class="legend-container">
+            <div class="legend-item"><span class="color-box offline-box"></span><span>Học trực tiếp</span></div>
+            <div class="legend-item"><span class="color-box online-box"></span><span>Học online</span></div>
         </div>
-    </div>
 
-    <div class="schedule-desktop-container" id="schedule-desktop">
-        <table>
-            <thead>
-                <tr>
-                    <th class="time-col">Ngày</th>
-                    <th>Thứ Hai</th>
-                    <th>Thứ Ba</th>
-                    <th>Thứ Tư</th>
-                    <th>Thứ Năm</th>
-                    <th>Thứ Sáu</th>
-                    <th>Thứ Bảy</th>
-                    <th>Chủ Nhật</th>
-                </tr>
-            </thead>
-<tbody>
-                <tr>
-                    <td class="time-col">07h - 09h</td>
-                    <td></td>
-                    <td><div class="schedule-item item-online" data-code="IS 385" data-name="Kỹ Thuật Thương Mại Điện Tử" data-location="P. Online 33" data-time="07:00-09:00"><div class="course-name">Kỹ Thuật Thương Mại Điện Tử</div><div class="course-details">P. Online 33 | 07:00-09:00</div></div></td>
-                    <td></td>
-                    <td></td>
-                    <td><div class="schedule-item item-online" data-code="IS 385" data-name="Kỹ Thuật Thương Mại Điện Tử" data-location="P. 131, Hòa Khánh Nam - Tòa Nhà A" data-time="07:00-09:00"><div class="course-name">Kỹ Thuật Thương Mại Điện Tử</div><div class="course-details">P. 131, Tòa Nhà A | 07:00-09:00</div></div></td>
-                    <td></td>
-                    <td></td> 
-                </tr>
-                <tr>
-                    <td class="time-col">09h - 11h</td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td><div class="schedule-item item-offline" data-code="ACC 201" data-name="Nguyên Lý Kế Toán 1" data-location="P. 307, K7/25 Quang Trung" data-time="09:15-11:15"><div class="course-name">Nguyên Lý Kế Toán 1</div><div class="course-details">P. 307, K7/25 Quang Trung | 09:15-11:15</div></div></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                </tr>
-                <tr>
-                    <td class="time-col">13h - 15h</td>
-                    <td></td>
-                    <td></td>
-                    <td><div class="schedule-item item-offline" data-code="IS 251" data-name="Hệ Thống Thông Tin Quản Lý" data-location="P. 504, Hòa Khánh Nam - Tòa Nhà E" data-time="13:00-15:00"><div class="course-name">Hệ Thống Thông Tin Quản Lý</div><div class="course-details">P. 504, Hòa Khánh Nam - Tòa Nhà E | 13:00-15:00</div></div></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td> 
-                </tr>
-                <tr>
-                    <td class="time-col">15h - 17h</td>
-                    <td></td>
-                    <td></td>
-                    <td><div class="schedule-item item-offline" data-code="MKT 364" data-name="Quảng Cáo & Chiêu Thị" data-location="P. 304, Hòa Khánh Nam - Tòa Nhà E" data-time="15:15-17:15"><div class="course-name">Quảng Cáo & Chiêu Thị</div><div class="course-details">P. 304, Hòa Khánh Nam - Tòa Nhà E | 15:15-17:15</div></div></td>
-                    <td></td>
-                    <td><div class="schedule-item item-offline" data-code="ECO 151" data-name="Căn Bản Kinh Tế Vi Mô" data-location="P. 304, Hòa Khánh Nam - Tòa Nhà E" data-time="15:15-17:15"><div class="course-name">Căn Bản Kinh Tế Vi Mô</div><div class="course-details">P. 304, Hòa Khánh Nam - Tòa Nhà E | 15:15-17:15</div></div></td>
-                    <td></td>
-                    <td></td>
-                </tr>
-                <tr>
-                    <td class="time-col">17h - 21h</td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>                    
-                    <td><div class="schedule-item item-offline" data-code="MGO 301" data-name="Quản Trị Hoạt Động & Sản Xuất" data-location="P. 301, Hòa Khánh Nam - Tòa Nhà E" data-time="17:45-21:00"><div class="course-name">Quản Trị Hoạt Động & Sản Xuất</div><div class="course-details">P. 301, Hòa Khánh Nam - Tòa Nhà E | 17:45-21:00</div></div></td>
-                    <td></td>
-                    <td></td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
+        <div class="schedule-desktop-container" id="schedule-desktop">
+            <div id="current-time-indicator-desktop" class="current-time-line hidden"></div>
+            <table>
+                <thead>
+                    <tr>
+                        <th class="time-col">Thời gian</th>
+                        <th>Thứ Hai</th><th>Thứ Ba</th><th>Thứ Tư</th><th>Thứ Năm</th><th>Thứ Sáu</th><th>Thứ Bảy</th><th>Chủ Nhật</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="time-col">07h - 09h</td>
+                        <td></td>
+                        <td><div class="schedule-item item-online" data-code="IS 385" data-name="Kỹ Thuật Thương Mại Điện Tử" data-location="P. Online 33" data-time="07:00-09:00"><div class="course-name">Kỹ Thuật Thương Mại Điện Tử</div><div class="course-details"><i class="fas fa-map-marker-alt"></i> P. Online 33</div></div></td>
+                        <td></td><td></td>
+                        <td><div class="schedule-item item-online" data-code="IS 385" data-name="Kỹ Thuật Thương Mại Điện Tử" data-location="P. 131, Hòa Khánh Nam - Tòa Nhà A" data-time="07:00-09:00"><div class="course-name">Kỹ Thuật Thương Mại Điện Tử</div><div class="course-details"><i class="fas fa-map-marker-alt"></i> P. 131, Tòa Nhà A</div></div></td>
+                        <td></td><td></td> 
+                    </tr>
+                    <tr>
+                        <td class="time-col">09h - 11h</td>
+                        <td></td><td></td><td></td>
+                        <td><div class="schedule-item item-offline" data-code="ACC 201" data-name="Nguyên Lý Kế Toán 1" data-location="P. 307, K7/25 Quang Trung" data-time="09:15-11:15"><div class="course-name">Nguyên Lý Kế Toán 1</div><div class="course-details"><i class="fas fa-map-marker-alt"></i> P. 307, K7/25 Quang Trung</div></div></td>
+                        <td></td><td></td><td></td>
+                    </tr>
+                    <tr>
+                        <td class="time-col">13h - 15h</td>
+                        <td></td><td></td>
+                        <td><div class="schedule-item item-offline" data-code="IS 251" data-name="Hệ Thống Thông Tin Quản Lý" data-location="P. 504, Hòa Khánh Nam - Tòa Nhà E" data-time="13:00-15:00"><div class="course-name">Hệ Thống Thông Tin Quản Lý</div><div class="course-details"><i class="fas fa-map-marker-alt"></i> P. 504, Tòa Nhà E</div></div></td>
+                        <td></td><td></td><td></td><td></td> 
+                    </tr>
+                    <tr>
+                        <td class="time-col">15h - 17h</td>
+                        <td></td><td></td>
+                        <td><div class="schedule-item item-offline" data-code="MKT 364" data-name="Quảng Cáo & Chiêu Thị" data-location="P. 304, Hòa Khánh Nam - Tòa Nhà E" data-time="15:15-17:15"><div class="course-name">Quảng Cáo & Chiêu Thị</div><div class="course-details"><i class="fas fa-map-marker-alt"></i> P. 304, Tòa Nhà E</div></div></td>
+                        <td></td>
+                        <td><div class="schedule-item item-offline" data-code="ECO 151" data-name="Căn Bản Kinh Tế Vi Mô" data-location="P. 304, Hòa Khánh Nam - Tòa Nhà E" data-time="15:15-17:15"><div class="course-name">Căn Bản Kinh Tế Vi Mô</div><div class="course-details"><i class="fas fa-map-marker-alt"></i> P. 304, Tòa Nhà E</div></div></td>
+                        <td></td><td></td>
+                    </tr>
+                    <tr>
+                        <td class="time-col">17h - 21h</td>
+                        <td></td><td></td><td></td><td></td>                    
+                        <td><div class="schedule-item item-offline" data-code="MGO 301" data-name="Quản Trị Hoạt Động & Sản Xuất" data-location="P. 301, Hòa Khánh Nam - Tòa Nhà E" data-time="17:45-21:00"><div class="course-name">Quản Trị Hoạt Động & Sản Xuất</div><div class="course-details"><i class="fas fa-map-marker-alt"></i> P. 301, Tòa Nhà E</div></div></td>
+                        <td></td><td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
 
-    <div class="schedule-mobile-container" id="schedule-mobile"></div>
+        <div class="schedule-mobile-container" id="schedule-mobile"></div>
+    </main>
 
     <div class="modal-overlay" id="course-modal">
         <div class="modal-content">
@@ -100,26 +88,14 @@
                 <button class="modal-close" id="modal-close-btn">&times;</button>
             </div>
             <div class="modal-body">
-                <div class="info-row">
-                    <span class="info-label">Mã môn:</span>
-                    <span id="modal-code"></span>
-                </div>
-                <div class="info-row">
-                    <span class="info-label">Môn học:</span>
-                    <span id="modal-name"></span>
-                </div>
-                <div class="info-row">
-                    <span class="info-label">Địa điểm:</span>
-                    <span id="modal-location"></span>
-                </div>
-                <div class="info-row">
-                    <span class="info-label">Giờ học:</span>
-                    <span id="modal-time"></span>
-                </div>
+                <div class="info-row"><span class="info-icon"><i class="fas fa-hashtag"></i></span><div class="info-text"><span class="info-label">Mã môn</span><span id="modal-code"></span></div></div>
+                <div class="info-row"><span class="info-icon"><i class="fas fa-book"></i></span><div class="info-text"><span class="info-label">Môn học</span><span id="modal-name"></span></div></div>
+                <div class="info-row"><span class="info-icon"><i class="fas fa-map-marker-alt"></i></span><div class="info-text"><span class="info-label">Địa điểm</span><span id="modal-location"></span></div></div>
+                <div class="info-row"><span class="info-icon"><i class="far fa-clock"></i></span><div class="info-text"><span class="info-label">Giờ học</span><span id="modal-time"></span></div></div>
             </div>
         </div>
     </div>
+
     <script src="script.js"></script>
 </body>
 </html>
-
