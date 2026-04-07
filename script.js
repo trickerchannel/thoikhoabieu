@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (!hasClasses) {
                 const emptyState = document.createElement('div');
                 emptyState.className = 'empty-state';
-                emptyState.innerHTML = `<i class="fas fa-mug-hot"></i><br>Hôm nay không có lịch học nào!`;
+                emptyState.innerHTML = `<i class="fas fa-mug-hot"></i><br>Không có lịch học nào!`;
                 cardWrapper.appendChild(emptyState);
             }
 
